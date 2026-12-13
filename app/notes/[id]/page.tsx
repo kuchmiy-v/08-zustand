@@ -1,9 +1,22 @@
 import { QueryClient, HydrationBoundary, dehydrate } from '@tanstack/react-query';
 import { fetchNoteById } from '../../../lib/api';
 import NoteDetailsClient from './NoteDetails.client';
+import { Metadata } from 'next';
 
 interface NoteDetailsPageProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: NoteDetailsPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const note = await fetchNoteById (id);
+  return {
+    title: `Info about note ${note.title}`,
+    description: `Note ${note.tag}`,
+  }
+  
 }
 
 export default async function NoteDetailsPage({ params }: NoteDetailsPageProps) {
