@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: '404 - Page not found | NoteHub',
   description: 'Simple and efficient application for managing personal notes',
-  metadataBase: 'https://08-zustand-liard-seven.vercel.app/',
+  metadataBase: new URL('https://08-zustand-liard-seven.vercel.app/'),
   openGraph: {
     title: '404 - Page not found | NoteHub',
     description: 'application for managing personal notes',
