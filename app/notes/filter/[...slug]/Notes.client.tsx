@@ -1,14 +1,13 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { useDebounce } from 'use-debounce';
 import { fetchNotes } from '../../../../lib/api';
 import SearchBox from '../../../../components/SearchBox/SearchBox';
 import Pagination from '../../../../components/Pagination/Pagination';
 import NoteList from '../../../../components/NoteList/NoteList';
-import Modal from '../../../../components/Modal/Modal';
-import NoteForm from '../../../../components/NoteForm/NoteForm';
 import css from './Notes.module.css';
 
 interface NotesClientProps {
@@ -19,7 +18,6 @@ export default function NotesClient({ tag }: NotesClientProps) {
   const [search, setSearch] = useState('');
   const [debouncedSearch] = useDebounce(search, 300);
   const [page, setPage] = useState(1);
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['notes', debouncedSearch, page, tag],
@@ -33,12 +31,6 @@ export default function NotesClient({ tag }: NotesClientProps) {
     placeholderData: keepPreviousData,
   });
 
-  // const { data, isLoading, isError } = useQuery({
-  //   queryKey: ['notes', debouncedSearch, page],
-  //   queryFn: () => fetchNotes({ search: debouncedSearch, page, perPage: 12 }),
-  //   placeholderData: keepPreviousData,
-  // });
-
   const handleSearchChange = (value: string) => {
     setSearch(value);
     setPage(1);
@@ -49,13 +41,9 @@ export default function NotesClient({ tag }: NotesClientProps) {
       <div className={css.container}>
         <div className={css.toolbar}>
           <SearchBox value={search} onChange={handleSearchChange} />
-          <button
-            type="button"
-            className={css.button}
-            onClick={() => setIsModalOpen(true)}
-          >
+          <Link href="/notes/action/create" className={css.button}>
             Create note +
-          </button>
+          </Link>
         </div>
 
         {isLoading && <p>Loading, please wait...</p>}
@@ -69,12 +57,6 @@ export default function NotesClient({ tag }: NotesClientProps) {
             currentPage={page}
             onPageChange={setPage}
           />
-        )}
-
-        {isModalOpen && (
-          <Modal onClose={() => setIsModalOpen(false)}>
-            <NoteForm onClose={() => setIsModalOpen(false)} />
-          </Modal>
         )}
       </div>
     </main>
